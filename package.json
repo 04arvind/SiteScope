@@ -1,0 +1,33 @@
+{
+  "name": "sitescope",
+  "version": "1.0.0",
+  "description": "SiteScope is an AI-powered web scraping API built with Node.js and Express. It extracts website brand names and descriptions using Playwright, optionally refines text with Gemini AI, and stores data in Supabase. Easy to use, testable via Postman.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/04arvind/SiteScope.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/04arvind/SiteScope/issues"
+  },
+  "homepage": "https://github.com/04arvind/SiteScope#readme",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@supabase/supabase-js": "^2.55.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "playwright": "^1.54.2",
+    "supabase": "^2.34.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
