@@ -1,22 +1,21 @@
-import { supabase } from "../services/supabase";
+import express from "express";
+import { WebsiteController } from "../controllers/websiteController.js";
 
-export const createWebsite = async (req, res) => {
-    try {
-        const website = await WebsiteModel.create(req.body);
-        res.status(201).json(website);
-    }
-    catch(error){
-        console.log(error);
-        res.status(500).json({error:error.message});
-    }
-};
+const router = express.Router();
 
-export const getAllWebsites = async (req, res) => {
-  try {
-    const websites = await WebsiteModel.getAll();
-    res.status(200).json(websites);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: err.message });
-  }
-};
+//  Create & analyze website
+router.post("/", WebsiteController.createWebsite);
+
+//  Get all websites
+router.get("/", WebsiteController.getAllWebsites);
+
+//  Get website by ID
+router.get("/:id", WebsiteController.getWebsiteById);
+
+//  Update website
+router.put("/:id", WebsiteController.updateWebsite);
+
+//  Delete website
+router.delete("/:id", WebsiteController.deleteWebsite);
+
+export default router;
